@@ -1,0 +1,34 @@
+name: Ci/cd pipeline
+
+on: 
+  workflow_dispatch: 
+
+jobs:
+  Code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        run: echo "Code clone from github"
+  build:
+    needs: [Code]
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the docker container
+        run: echo "Docker container build"
+
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test the container
+        run: echo "Testing the container"
+
+  deploy:
+     needs: [build,test]
+     runs-on: ubuntu-latest
+     steps:
+      - name: Deploying the app
+        run: echo "Docker compose deployed the app"
+        
+        
+    

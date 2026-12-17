@@ -9,7 +9,6 @@ jobs:
     steps:
       - name: say hello to everyone
         run: echo "Hello world"
-      - 
   
 #should have inside the workflow
 
